@@ -15,6 +15,7 @@ class_names = ['Impacted', 'Caries', 'Periapical Lesion', 'Deep Caries']
 img = "train_14.png"
 #image_path = 'validation_data/validation_data/quadrant_enumeration_disease/xrays/{0}'.format(img)
 image_path = 'dentex_dataset/coco/disease_all/train2017/{0}'.format(img)
+################################# 전처리부분
 # 이미지 로드 및 전처리
 image = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)  # 이미지를 grayscale로 로드
 original_height, original_width = image.shape[:2]  # 원본 이미지의 크기 저장
@@ -33,7 +34,7 @@ image_resized = cv2.resize(image_rgb, (640, 640))  # 모델이 기대하는 크�
 image_normalized = image_resized / 255.0  # 0-1 범위로 정규화
 image_transposed = image_normalized.transpose(2, 0, 1)  # (H, W, C) -> (C, H, W) 형식으로 변환
 image_tensor = torch.from_numpy(image_transposed).unsqueeze(0).float()  # 텐서로 변환하고 배치 차원 추가
-
+################################### 전처리부분
 # 예측 수행
 with torch.no_grad():
     results = model(image_tensor)  # YOLO 모델의 예측 결과
