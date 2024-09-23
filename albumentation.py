@@ -54,6 +54,10 @@ for image_info in data['images']:
     bboxes = [ann['bbox'] for ann in image_annotations]
     category_ids = [ann['category_id_1'] for ann in image_annotations]
 
+    # file_name에서 숫자 추출 (예: "train_673.png" -> 673)
+    base_file_name = image_info['file_name'].split('.')[0]
+    file_number = base_file_name.split('_')[1]
+
     # 각 이미지에 대해 10번의 증강 수행
     for i in range(num_augmented_images_per_image):
         # Augmentation 적용
@@ -62,7 +66,7 @@ for image_info in data['images']:
         transformed_bboxes = transformed['bboxes']
 
         # Augmented 이미지 저장
-        augmented_image_name = f"train_{image_id}_{i}.png"
+        augmented_image_name = f"train_{file_number}_{i}.png"
         augmented_image_path = os.path.join(augmented_image_folder, augmented_image_name)
         cv2.imwrite(augmented_image_path, augmented_image.permute(1, 2, 0).numpy())  # 이미지 저장
 
