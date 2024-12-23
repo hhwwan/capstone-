@@ -58,7 +58,7 @@
 4. 화면 렌더링
 
 ### ML/DL
-<img src="https://github.com/user-attachments/assets/2933ae78-f7d1-4270-b744-507553e4d443" width="1500" height="300"/><br>
+<img src="https://github.com/user-attachments/assets/2933ae78-f7d1-4270-b744-507553e4d443" width="1500" height="200"/><br>
 
 <br>
 <br>
