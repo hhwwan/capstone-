@@ -32,10 +32,10 @@
 `HTML` `CSS`
 
 ### Backend
-'flask'
+`flask`
 
 ### ML/DL
-'YOLOv8'
+`YOLOv8`
 
 ### Comm & Collab
 `Git/Github`
